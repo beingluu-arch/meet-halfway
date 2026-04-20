@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>中间点会面 - 找到最公平的碰头地点</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- 左侧面板 -->
+    <div id="panel">
+      <h1>中间点会面</h1>
+      <p class="subtitle">输入两个地址，找到旅途时间最均衡的碰头地点</p>
+
+      <div class="form-group">
+        <label>地址 A</label>
+        <input type="text" id="addrA" placeholder="例：北京市朝阳区望京SOHO">
+      </div>
+      <div class="form-group">
+        <label>地址 B</label>
+        <input type="text" id="addrB" placeholder="例：北京市海淀区中关村大街">
+      </div>
+
+      <div class="form-group">
+        <label>场景</label>
+        <div class="scene-btns">
+          <button class="scene-btn active" data-scene="mall">找商场</button>
+          <button class="scene-btn" data-scene="eat">找餐厅</button>
+          <button class="scene-btn" data-scene="play">游玩</button>
+        </div>
+      </div>
+
+      <div class="form-group hidden" id="cuisineGroup">
+        <label>菜系筛选</label>
+        <select id="cuisineSelect">
+          <option value="">不限</option>
+          <option value="050100">中餐</option>
+          <option value="050102">川菜/火锅</option>
+          <option value="050103">粤菜</option>
+          <option value="050104">江浙菜</option>
+          <option value="050105">东北菜</option>
+          <option value="050106">湘菜</option>
+          <option value="050107">西北菜</option>
+          <option value="050201">日料</option>
+          <option value="050202">韩餐</option>
+          <option value="050203">西餐</option>
+          <option value="050301">烧烤</option>
+          <option value="050400">小吃快餐</option>
+          <option value="050500">咖啡厅/茶馆</option>
+        </select>
+      </div>
+
+      <div class="form-group hidden" id="playGroup">
+        <label>游玩类型</label>
+        <select id="playSelect">
+          <option value="">不限</option>
+          <option value="110101">公园</option>
+          <option value="080300">游乐场</option>
+          <option value="080000">景点</option>
+          <option value="080500">动物园/植物园</option>
+          <option value="081200">展览馆/博物馆</option>
+          <option value="080600">水族馆/海洋馆</option>
+          <option value="081000">电影院</option>
+          <option value="080104">密室/剧本杀</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>出行方式</label>
+        <div class="scene-btns">
+          <button class="travel-btn active" data-mode="driving">驾车</button>
+          <button class="travel-btn" data-mode="transit">公交</button>
+        </div>
+      </div>
+
+      <button id="searchBtn">开始搜索</button>
+
+      <div id="loading" class="hidden">
+        <div class="spinner"></div>
+        <span>正在搜索最佳碰头地点...</span>
+      </div>
+
+      <div id="results" class="hidden">
+        <h2>推荐地点</h2>
+        <div id="resultList"></div>
+      </div>
+    </div>
+
+    <!-- 右侧地图 -->
+    <div id="mapContainer"></div>
+  </div>
+
+  <!-- 高德地图 JS API -->
+  <script>
+    window._AMapSecurityConfig = { securityJsCode: "fb950738acc2d2f9cb3b4b8c8185faea" };
+  </script>
+  <!-- 请将下方 YOUR_AMAP_KEY 替换为你的高德地图 Web端(JS API) Key -->
+  <script src="https://webapi.amap.com/maps?v=2.0&key=9ca74311f4e727abed6a0a6708c36735&plugin=AMap.Geocoder,AMap.Driving,AMap.Transfer,AMap.PlaceSearch"></script>
+  <script src="app.js"></script>
+</body>
+</html>
